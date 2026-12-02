@@ -1,6 +1,9 @@
 // Este archivo controla el registro de nuevos
 // usuarios y guarda su información para poder utilizarla
 // después al iniciar sesión.
+// su función es comprobar que las contraseñas
+// coincidan, revisar que el número de control no esté repetido
+// y almacenar los datos del alumno.
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
