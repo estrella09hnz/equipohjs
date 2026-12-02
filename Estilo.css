@@ -1,3 +1,7 @@
+/* en este archivo se encuentran los estilos
+que dan diseño a la pantalla de inicio de sesión, como los
+colores, tamaños, espacios y la apariencia de los botones */
+
 body {
     background: linear-gradient(135deg, #8bd9e7, #5288ce);
     min-height: 100vh;
