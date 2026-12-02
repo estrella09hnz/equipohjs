@@ -1,3 +1,6 @@
+// Este archivo controla el registro de nuevos
+// usuarios y guarda su información para poder utilizarla
+// después al iniciar sesión.
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
