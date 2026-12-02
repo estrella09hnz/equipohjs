@@ -1,3 +1,5 @@
+// Este código revisa los datos que escribe
+// el usuario para comprobar si puede entrar a su cuenta.
 const formularioLogin = document.getElementById("loginForm");
 // Holaaaa
 
