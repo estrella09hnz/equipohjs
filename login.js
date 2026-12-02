@@ -1,5 +1,8 @@
 // Este código revisa los datos que escribe
 // el usuario para comprobar si puede entrar a su cuenta.
+// se utiliza para buscar los usuarios guardados
+// y verificar que el número de control y la contraseña
+// coincidan antes de permitir el acceso.
 const formularioLogin = document.getElementById("loginForm");
 // Holaaaa
 
