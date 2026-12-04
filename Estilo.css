@@ -1,10 +1,3 @@
-/* en este archivo se encuentran los estilos
-que dan diseño a la pantalla de inicio de sesión, como los
-colores, tamaños, espacios y la apariencia de los botones */
-/*este archivo se encarga de acomodar los
-elementos del formulario y hacer que la página se vea
-ordenada y se pueda adaptar a diferentes pantallas. */
-
 body {
     background: linear-gradient(135deg, #8bd9e7, #5288ce);
     min-height: 100vh;
@@ -15,7 +8,6 @@ body {
     margin: 0;
     padding: 15px;
 }
-/* Sanchez cannn */
 
 .login-card {
     width: 100%;
