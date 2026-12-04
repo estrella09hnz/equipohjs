@@ -1,15 +1,11 @@
-// Este archivo controla el registro de nuevos
-// usuarios y guarda su información para poder utilizarla
-// después al iniciar sesión.
-// su función es comprobar que las contraseñas
-// coincidan, revisar que el número de control no esté repetido
-// y almacenar los datos del alumno.
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const nombre = document.getElementById("nombre").value.trim();
+    const apellidoP = document.getElementById("apellidoP").value.trim();
+    const apellidoM = document.getElementById("apellidoM").value.trim();
     const control = document.getElementById("control").value.trim();
     const semestre = document.getElementById("semestre").value;
     const especialidad = document.getElementById("especialidad").value.trim();
@@ -17,35 +13,33 @@ formularioRegistro.addEventListener("submit", function(event) {
     const password = document.getElementById("password").value;
     const confirmar = document.getElementById("confirmar").value;
 
-   
     if (password !== confirmar) {
-        alert("Las contraseñas no coinciden.");
+        alert("Passwords do not match.");
         return;
     }
 
     if (password.length < 8) {
-        alert("La contraseña debe tener al menos 8 caracteres.");
+        alert("The password must contain at least 8 characters.");
         return;
     }
 
-    
     const usuarios = JSON.parse(
         localStorage.getItem("usuarios") || "[]"
     );
 
-  
     const existe = usuarios.some(usuario =>
         usuario.control === control
     );
 
     if (existe) {
-        alert("Este número de control ya está registrado.");
+        alert("This student ID is already registered.");
         return;
     }
 
-   
     const nuevoUsuario = {
         nombre: nombre,
+        apellidoP: apellidoP,
+        apellidoM: apellidoM,
         control: control,
         semestre: semestre,
         especialidad: especialidad,
@@ -57,7 +51,7 @@ formularioRegistro.addEventListener("submit", function(event) {
 
     localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
-    alert("¡Registrado con éxito!");
+    alert("Registration completed successfully!");
 
     window.location.href = "login.html";
 });
