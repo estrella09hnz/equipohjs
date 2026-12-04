@@ -1,17 +1,10 @@
-<!--  Este archivo contiene la página principal
-de la tienda, donde se muestran los libros disponibles,
-sus imágenes, nombres y precios -->
-
-<!--aquí se encuentra la estructura de la tienda,
-incluyendo el buscador de libros y la sección del carrito
-para que el usuario pueda agregar o quitar productos. -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda de materias</title>
-<!-- Noemyyyy -->
+    <title>Book Store</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -91,61 +84,59 @@ para que el usuario pueda agregar o quitar productos. -->
 
 <body>
 
-    <h1>Tienda de libros </h1>
+    <h1>Book Store</h1>
 
     <input
         type="text"
         id="buscador"
         class="buscador"
-        placeholder="Buscar un libro..."
+        placeholder="Search for a book..."
         oninput="buscarProductos()"
     >
 
-   
     <div class="contenedor">
 
-        <div class="producto" data-nombre="ingles">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL9exyAQ8OVkPN8GcKK-zLoUeoceq17Wjhoh_WFPbOWw&s=10" alt="Inglés">
-            <h2>Inglés</h2>
+        <div class="producto" data-nombre="english">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL9exyAQ8OVkPN8GcKK-zLoUeoceq17Wjhoh_WFPbOWw&s=10" alt="English">
+            <h2>English</h2>
             <p class="precio">$250.00</p>
-            <button onclick="agregarCarrito('Inglés', 100)">
-                Agregar al carrito
+            <button onclick="agregarCarrito('English', 100)">
+                Add to Cart
             </button>
         </div>
 
-        <div class="producto" data-nombre="matematicas">
-            <img src="https://www.libcientifica.com/imagenes/9789709/978970966310.GIF" alt="Matemáticas">
-            <h2>Matemáticas</h2>
+        <div class="producto" data-nombre="mathematics">
+            <img src="https://www.libcientifica.com/imagenes/9789709/978970966310.GIF" alt="Mathematics">
+            <h2>Mathematics</h2>
             <p class="precio">$250.00</p>
-            <button onclick="agregarCarrito('Matemáticas', 120)">
-                Agregar al carrito
+            <button onclick="agregarCarrito('Mathematics', 120)">
+                Add to Cart
             </button>
         </div>
 
-        <div class="producto" data-nombre="la energia">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe6-Lf7KGU8WPeAqQ8fZ9CLPN7hRQi5EviuDGBMUj_OKmvsU2haBzZHcY&s=10" alt="La energía">
-            <h2>La energía</h2>
+        <div class="producto" data-nombre="energy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe6-Lf7KGU8WPeAqQ8fZ9CLPN7hRQi5EviuDGBMUj_OKmvsU2haBzZHcY&s=10" alt="Energy">
+            <h2>Energy</h2>
             <p class="precio">$250.00</p>
-            <button onclick="agregarCarrito('La energía', 80)">
-                Agregar al carrito
+            <button onclick="agregarCarrito('Energy', 80)">
+                Add to Cart
             </button>
         </div>
 
     </div>
 
-  
     <div id="carrito">
 
-        <h2>🛒 MI CARRITO</h2>
+        <h2> MY CART</h2>
 
         <div id="listaCarrito">
-            <p>Tu carrito está vacío.</p>
+            <p>Your cart is empty.</p>
         </div>
 
         <h3 id="total">Total: $0.00</h3>
 
         <button onclick="vaciarCarrito()">
-            Vaciar carrito
+            Empty Cart
         </button>
 
     </div>
@@ -154,7 +145,6 @@ para que el usuario pueda agregar o quitar productos. -->
 
         let carrito = [];
 
-  
         function agregarCarrito(nombre, precio) {
 
             let producto = carrito.find(p => p.nombre === nombre);
@@ -171,6 +161,7 @@ para que el usuario pueda agregar o quitar productos. -->
 
             mostrarCarrito();
         }
+
         function mostrarCarrito() {
 
             let lista = document.getElementById("listaCarrito");
@@ -178,7 +169,7 @@ para que el usuario pueda agregar o quitar productos. -->
             lista.innerHTML = "";
 
             if (carrito.length === 0) {
-                lista.innerHTML = "<p>Tu carrito está vacío.</p>";
+                lista.innerHTML = "<p>Your cart is empty.</p>";
             }
 
             carrito.forEach((producto, index) => {
@@ -190,7 +181,7 @@ para que el usuario pueda agregar o quitar productos. -->
                         x ${producto.cantidad}
 
                         <button onclick="quitarProducto(${index})">
-                            Quitar
+                            Remove
                         </button>
                     </p>
                 `;
@@ -206,7 +197,6 @@ para que el usuario pueda agregar o quitar productos. -->
                 "Total: $" + total.toFixed(2);
         }
 
-    
         function quitarProducto(index) {
 
             carrito[index].cantidad--;
@@ -217,7 +207,6 @@ para que el usuario pueda agregar o quitar productos. -->
 
             mostrarCarrito();
         }
-
 
         function vaciarCarrito() {
 
@@ -252,6 +241,7 @@ para que el usuario pueda agregar o quitar productos. -->
         }
 
     </script>
+
     <script src="carrito.js"></script>
 
 </body>
